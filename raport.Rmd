@@ -19,6 +19,7 @@ library(VIM)
 ```
 
 #1.Wprowadzenie o czym to bedzie co to za dane, ile mamy obs, jakie to zmienne, jaki zbior jest super i ekstra mozna dac linka jakas motywacje zeby zrobic analize, znalezc zaleznosci tu i tu bla bla bla, wizualizacja macierze przekrojowe 
+
 ```{r}
 # WCZYTANIE DANYCH
 dane <- read.csv("DataCoSupplyChainDataset.csv")
@@ -37,22 +38,10 @@ dane2 <- VIM::hotdeck(dane)
 n_miss(dane2)
 ```
 
-```{r}
-#gg_miss_var(dane)
-```
-```{r}
-#mcar_test(dane)
-#shadow mapa#
-#vis_miss(dane)
-#gg_miss_fct(x = dane, fct = playlist_subgenre)
-
-```{r}
-
-```
 Liczba braków danych `r n_miss(dane)`
 co stanowi `r pct_miss(dane)` % wszystkich danych
 
-##2.1 Spójnoś danych
+## 2.1 Spójnoś danych
 
 Zadanie domowe: sprawdzić czy nie mamy brudnych danych -> link na kursie
 
