@@ -11,7 +11,6 @@ output:
 knitr::opts_chunk$set(cache = TRUE)
 # INSTALOWANIE BIBLIOTEK
 library(naniar)
-install.packages("dplyr")
 library(dplyr)
 library(tidyverse)
 library(dplyr)
@@ -45,20 +44,6 @@ n_miss(dane2)
 Liczba braków danych `r n_miss(dane)`
 co stanowi `r pct_miss(dane)` % wszystkich danych
 
-```{r}
-gg_miss_var(dane)
-```
-```{r}
-mcar_test(dane)
-#shadow mapa#
-#vis_miss(dane)
-#gg_miss_fct(x = dane, fct = playlist_subgenre)
-
-#dane%>%
- #group_by(playlist_genre) %>%
-  #miss_var_summary()
-
-```
 ##2.1 Spójnoś danych
 
 Zadanie domowe: sprawdzić czy nie mamy brudnych danych -> link na kursie
