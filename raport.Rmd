@@ -36,7 +36,7 @@ dane2 <- VIM::hotdeck(dane)
 n_miss(dane2)
 ```
 
-#2 Porządkowanie i czyszczenie danych
+#2 Porządkowanie i czyszczenie danych XXXX
 
 ```{r}
 
