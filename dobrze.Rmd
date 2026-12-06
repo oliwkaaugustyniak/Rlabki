@@ -1,0 +1,41 @@
+---
+title: "DOBRZE"
+author: "Oliwia Augustyniak"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r setup, include=FALSE}
+## Global options
+knitr::opts_chunk$set(cache = TRUE)
+# INSTALOWANIE BIBLIOTEK
+library(naniar)
+library(dplyr)
+library(tidyverse)
+library(dplyr)
+library(ggplot2)
+library(VIM)
+```
+
+#1.Wprowadzenie o czym to bedzie co to za dane, ile mamy obs, jakie to zmienne, jaki zbior jest super i ekstra mozna dac linka jakas motywacje zeby zrobic analize, znalezc zaleznosci tu i tu bla bla bla, wizualizacja macierze przekrojowe 
+
+```{r}
+# WCZYTANIE DANYCH
+dane <- read.csv("DataCoSupplyChainDataset.csv")
+View(dane)
+# SPRAWDZENIE DANYCH
+sum(is.na(dane))
+dim(dane)
+n_miss(dane)
+pct_miss(dane)
+# USUWANIE BRAKÓW DANYCH
+dane <- dane %>%
+  select(-Product.Description, -Order.Zipcode)
+dane <- na.omit(dane)
+dane2 <- VIM::hotdeck(dane)
+n_miss(dane2)
+```
