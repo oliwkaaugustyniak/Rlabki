@@ -9,6 +9,7 @@ output:
 ```{r setup, include=FALSE}
 ## Global options
 knitr::opts_chunk$set(cache = TRUE)
+# INSTALOWANIE BIBLIOTEK
 library(naniar)
 install.packages("dplyr")
 library(dplyr)
@@ -23,15 +24,23 @@ library(VIM)
 # WCZYTANIE DANYCH
 dane <- read.csv("DataCoSupplyChainDataset.csv")
 View(dane)
+# SPRAWDZENIE DANYCH
+sum(is.na(dane))
+dim(dane)
+n_miss(dane)
+pct_miss(dane)
+# USUWANIE BRAKÓW DANYCH
+dane <- dane %>%
+  select(-Product.Description, -Order.Zipcode)
+dane <- na.omit(dane)
+dane2 <- VIM::hotdeck(dane)
+n_miss(dane2)
 ```
 
 #2 Porządkowanie i czyszczenie danych
 
 ```{r}
-sum(is.na(dane))
-dim(dane)
-n_miss(dane)
-pct_miss(dane)
+
 ```
 Liczba braków danych `r n_miss(dane)`
 co stanowi `r pct_miss(dane)` % wszystkich danych
@@ -56,15 +65,6 @@ Zadanie domowe: sprawdzić czy nie mamy brudnych danych -> link na kursie
 
 ## 2.1 Imputacja braków danych
 ```{r}
-dane <- dane %>%
-  select(-Product.Description, -Order.Zipcode)
-dane <- na.omit(dane)
-```
-```{r}
-#napisać w raporcie czemu wybraliśmy taką metodę
-
-dane2 <- VIM::hotdeck(dane)
-n_miss(dane2)
 
 
 #zbior <- janitor::clean_names(zbior)
