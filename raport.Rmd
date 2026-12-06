@@ -25,6 +25,7 @@ library(ggplot2)
 sum(is.na(dane))
 dim(dane)
 n_miss(dane)
+x
 pct_miss(dane)
 ```
 Liczba braków danych `r n_miss(dane)`
