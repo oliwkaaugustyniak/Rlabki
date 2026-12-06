@@ -27,6 +27,7 @@ View(dane)
 sum(is.na(dane))
 dim(dane)
 n_miss(dane)
+x
 pct_miss(dane)
 # USUWANIE BRAKÓW DANYCH
 dane <- dane %>%
@@ -36,7 +37,14 @@ dane2 <- VIM::hotdeck(dane)
 n_miss(dane2)
 ```
 
-#2 Porządkowanie i czyszczenie danych XXXX
+```{r}
+#gg_miss_var(dane)
+```
+```{r}
+#mcar_test(dane)
+#shadow mapa#
+#vis_miss(dane)
+#gg_miss_fct(x = dane, fct = playlist_subgenre)
 
 ```{r}
 
