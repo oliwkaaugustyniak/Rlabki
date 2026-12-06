@@ -9,15 +9,21 @@ output:
 ```{r setup, include=FALSE}
 ## Global options
 knitr::opts_chunk$set(cache = TRUE)
-dane <- read.csv("DataCoSupplyChainDataset.csv")
-View(dane)
 library(naniar)
+install.packages("dplyr")
+library(dplyr)
 library(tidyverse)
 library(dplyr)
 library(ggplot2)
+library(VIM)
 ```
 
 #1.Wprowadzenie o czym to bedzie co to za dane, ile mamy obs, jakie to zmienne, jaki zbior jest super i ekstra mozna dac linka jakas motywacje zeby zrobic analize, znalezc zaleznosci tu i tu bla bla bla, wizualizacja macierze przekrojowe 
+```{r}
+# WCZYTANIE DANYCH
+dane <- read.csv("DataCoSupplyChainDataset.csv")
+View(dane)
+```
 
 #2 Porządkowanie i czyszczenie danych
 
@@ -50,16 +56,12 @@ Zadanie domowe: sprawdzić czy nie mamy brudnych danych -> link na kursie
 
 ## 2.1 Imputacja braków danych
 ```{r}
-install.packages("dplyr")
-library(dplyr)
-
 dane <- dane %>%
   select(-Product.Description, -Order.Zipcode)
 dane <- na.omit(dane)
 ```
 ```{r}
 #napisać w raporcie czemu wybraliśmy taką metodę
-library(VIM)
 
 dane2 <- VIM::hotdeck(dane)
 n_miss(dane2)
