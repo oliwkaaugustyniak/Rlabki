@@ -9,10 +9,12 @@ output:
 ```{r setup, include=FALSE}
 ## Global options
 knitr::opts_chunk$set(cache = TRUE)
-dane <- read.csv("spotify_songs.csv")
+dane <- read.csv("DataCoSupplyChainDataset.csv")
+View(dane)
 library(naniar)
 library(tidyverse)
 library(dplyr)
+library(ggplot2)
 ```
 
 #1.Wprowadzenie o czym to bedzie co to za dane, ile mamy obs, jakie to zmienne, jaki zbior jest super i ekstra mozna dac linka jakas motywacje zeby zrobic analize, znalezc zaleznosci tu i tu bla bla bla, wizualizacja macierze przekrojowe 
@@ -21,7 +23,9 @@ library(dplyr)
 
 ```{r}
 sum(is.na(dane))
+dim(dane)
 n_miss(dane)
+pct_miss(dane)
 ```
 Liczba braków danych `r n_miss(dane)`
 co stanowi `r pct_miss(dane)` % wszystkich danych
@@ -32,12 +36,12 @@ gg_miss_var(dane)
 ```{r}
 mcar_test(dane)
 #shadow mapa#
-vis_miss(dane)
-gg_miss_fct(x = dane, fct = playlist_subgenre)
+#vis_miss(dane)
+#gg_miss_fct(x = dane, fct = playlist_subgenre)
 
-dane%>%
-  group_by(playlist_genre) %>%
-  miss_var_summary()
+#dane%>%
+ #group_by(playlist_genre) %>%
+  #miss_var_summary()
 
 ```
 ##2.1 Spójnoś danych
@@ -45,7 +49,14 @@ dane%>%
 Zadanie domowe: sprawdzić czy nie mamy brudnych danych -> link na kursie
 
 ## 2.1 Imputacja braków danych
+```{r}
+install.packages("dplyr")
+library(dplyr)
 
+dane <- dane %>%
+  select(-Product.Description, -Order.Zipcode)
+dane <- na.omit(dane)
+```
 ```{r}
 #napisać w raporcie czemu wybraliśmy taką metodę
 library(VIM)
@@ -53,4 +64,6 @@ library(VIM)
 dane2 <- VIM::hotdeck(dane)
 n_miss(dane2)
 
+
+#zbior <- janitor::clean_names(zbior)
 ```
